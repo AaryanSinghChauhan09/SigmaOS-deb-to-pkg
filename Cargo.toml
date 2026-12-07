@@ -1,0 +1,23 @@
+[package]
+name = "sigmaos_deb_to_pkg"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "SigmaOS .deb → Arch PKGBUILD converter: install Debian packages on SigmaOS/Arch"
+
+[lib]
+name = "sigmaos_deb_to_pkg"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sigmaos-deb-to-pkg"
+path = "src/main.rs"
+
+[dependencies]
+sigmaos_dpkg = { path = "../SigmaOS-dpkg" }
+thiserror = "1.0"
+sha2 = "0.10"
+hex = "0.4"
+
+[dev-dependencies]
+tempfile = "3"

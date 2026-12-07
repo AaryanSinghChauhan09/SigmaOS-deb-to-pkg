@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-deb-to-pkg"
+tier = 2
+stability = "stable"
+language = "rust"
+description = "Converts .deb binary packages into Arch-compatible PKGBUILD + pacman packages, enabling Debian applications to run on SigmaOS."
+upstream = []
+
+[contract]
+provides = ["debian-package-conversion", "deb-to-arch-compat"]
+depends_on = ["sigmaos-dpkg"]
+
+[maturity]
+status = "Production"
+test_evidence = "Unit tested (AAA pattern)"
+next_milestone = "ISO integration"
