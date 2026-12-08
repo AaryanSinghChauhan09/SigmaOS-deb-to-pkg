@@ -8,7 +8,7 @@ upstream = []
 
 [contract]
 provides = ["debian-package-conversion", "deb-to-arch-compat"]
-depends_on = ["sigmaos-dpkg"]
+depends_on = ["SigmaOS-dpkg"]
 
 [maturity]
 status = "Production"
