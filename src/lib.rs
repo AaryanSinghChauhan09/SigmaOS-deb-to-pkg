@@ -106,8 +106,12 @@ pub fn map_version(deb_version: &str) -> (Option<u32>, String, String) {
     // Split upstream version from Debian revision (last `-`)
     let (upstream, pkgrel) = if let Some(pos) = rest.rfind('-') {
         let rel = &rest[pos + 1..];
-        // Only treat it as pkgrel if it looks like a plain integer/suffix
-        if rel.chars().all(|c| c.is_ascii_alphanumeric() || c == '.') {
+        // Debian revisions may contain alphanumerics and `+ . ~`
+        // (deb-version(7)); e.g. `2+deb11u1` is a valid revision.
+        if rel
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '+' | '~'))
+        {
             (&rest[..pos], rel.to_string())
         } else {
             (rest, "1".to_string())
@@ -685,6 +689,17 @@ mod tests {
         let (_, pkgver, _) = map_version("1.0~beta1-1");
         // tilde should map to underscore (not Arch-valid)
         assert!(!pkgver.contains(':'));
+    }
+
+    #[test]
+    fn version_revision_with_plus_and_tilde() {
+        // deb-version(7): revisions may contain `+` and `~`
+        let (_, pkgver, pkgrel) = map_version("1.2.3-2+deb11u1");
+        assert_eq!(pkgver, "1.2.3");
+        assert_eq!(pkgrel, "2_deb11u1");
+        let (_, pkgver, pkgrel) = map_version("1.0~rc1-1~bpo10+1");
+        assert_eq!(pkgver, "1.0~rc1");
+        assert_eq!(pkgrel, "1_bpo10_1");
     }
 
     #[test]
