@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-deb-to-pkg
 - **Description:** Converts .deb binary packages into Arch-compatible PKGBUILD + pacman packages, enabling Debian applications to run on SigmaOS.
-- **Implementation:** Rust crate — 2 source file(s), ~1058 LOC
+- **Implementation:** Rust crate — 2 source file(s), ~1073 LOC
 - **Language:** rust · **Maturity:** Production
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: add AI-AGENT-STATUS.md (generated component status + agent rules) (3 hours ago)
+- **Last commit:** map_version: accept '+' and '~' in Debian revisions (12 seconds ago)
 - **Working tree:** clean
 
 ## Connection status
@@ -26,7 +26,6 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## AI agent rules for future development
 
 Inspired by: SigmaOS fleet conventions (distro-grade engineering discipline)
-
 Fleet-wide rules (apply to every change in this repo):
 
 - SigmaOS-native code and docs only — no upstream project references;
