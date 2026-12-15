@@ -14,7 +14,7 @@ name = "sigmaos-deb-to-pkg"
 path = "src/main.rs"
 
 [dependencies]
-sigmaos_dpkg = { path = "../SigmaOS-dpkg" }
+sigmaos_dpkg = { git = "https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg.git", rev = "2a8837f96629b76f0678b3a10347ddfca776ec1f" }
 thiserror = "1.0"
 sha2 = "0.10"
 hex = "0.4"
