@@ -14,24 +14,16 @@ use std::process;
 
 use sigmaos_deb_to_pkg::{convert_deb, remap_dependencies};
 
+const USAGE: &str = "sigmaos-deb-to-pkg — convert a Debian .deb package to an Arch PKGBUILD";
+
 fn usage() -> ! {
-    eprintln!("sigmaos-deb-to-pkg — convert a Debian .deb package to an Arch PKGBUILD");
-    eprintln!();
-    eprintln!("USAGE:");
-    eprintln!("  sigmaos-deb-to-pkg <file.deb>");
-    eprintln!("  sigmaos-deb-to-pkg info <file.deb>");
-    eprintln!("  sigmaos-deb-to-pkg --output <DIR> <file.deb>");
-    eprintln!();
-    eprintln!("COMMANDS:");
-    eprintln!("  (default)         Print the generated PKGBUILD to stdout");
-    eprintln!("  info              Print converted package metadata summary");
-    eprintln!("  --output DIR      Write PKGBUILD into DIR/PKGBUILD");
-    eprintln!();
-    eprintln!("EXAMPLES:");
-    eprintln!("  sigmaos-deb-to-pkg curl_7.88_amd64.deb");
-    eprintln!("  sigmaos-deb-to-pkg --output /tmp/curl-pkg curl_7.88_amd64.deb");
-    eprintln!("  sigmaos-deb-to-pkg info myapp_1.0_amd64.deb");
-    process::exit(1);
+    eprintln!("{USAGE}");
+    std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn main() {
@@ -40,7 +32,7 @@ fn main() {
     match args.as_slice() {
         [] => usage(),
 
-        [flag] if flag == "--help" || flag == "-h" => usage(),
+        [flag] if flag == "--help" || flag == "-h" => help(),
 
         // sigmaos-deb-to-pkg info <file.deb>
         [cmd, deb_path] if cmd == "info" => {
