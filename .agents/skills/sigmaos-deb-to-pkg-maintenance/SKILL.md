@@ -1,6 +1,6 @@
 ---
 name: sigmaos-deb-to-pkg-maintenance
-description: Maintain SigmaOS-deb-to-pkg (system): Converts .deb binary packages into Arch-compatible PKGBUILD + pacman packages, enabling Debian applications to run on SigmaOS.
+description: "Maintain SigmaOS-deb-to-pkg (system): Converts .deb binary packages into Arch-compatible PKGBUILD + pacman packages, enabling Debian applications to run on SigmaOS."
 ---
 
 # SigmaOS-deb-to-pkg Maintenance & Parity Skill
