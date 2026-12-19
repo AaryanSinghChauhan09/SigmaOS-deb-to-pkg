@@ -12,5 +12,5 @@ depends_on = ["SigmaOS-dpkg"]
 
 [maturity]
 status = "Production"
-test_evidence = "Unit tested (AAA pattern)"
+test_evidence = "Unit tested (AAA pattern); tests/build-deb.sh PASS"
 next_milestone = "ISO integration"
