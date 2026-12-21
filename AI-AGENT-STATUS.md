@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-deb-to-pkg
 - **Description:** Converts .deb binary packages into Arch-compatible PKGBUILD + pacman packages, enabling Debian applications to run on SigmaOS.
-- **Implementation:** Rust crate — 2 source file(s), ~1065 LOC
+- **Implementation:** Rust — 3 source file(s), ~1113 LOC + 3 shell script(s), ~197 LOC
 - **Language:** rust · **Maturity:** Production
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** docs(contributing): replace stub with fleet-standard guide (2026-12-21)
