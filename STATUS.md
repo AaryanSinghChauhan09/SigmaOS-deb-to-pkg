@@ -84,3 +84,15 @@ systems:
    current as Debian point releases land; bump `COMPONENT.toml`
    `next_milestone` when a gate flips.
 
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Production`
+- **Next milestone:** ISO integration
+- **Test evidence:** Unit tested (AAA pattern); tests/build-deb.sh PASS
+- Declared next milestone: ISO integration
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
