@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** debian-package-conversion, deb-to-arch-compat
+- **Provides:** `debian-package-conversion`, `deb-to-arch-compat`
 - **Depends on:** SigmaOS-dpkg
 
 ## What's next
