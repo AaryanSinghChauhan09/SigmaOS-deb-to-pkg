@@ -6,7 +6,7 @@ Converts .deb binary packages into Arch-compatible PKGBUILD + pacman packages, e
 
 SigmaOS-deb-to-pkg is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** stable
 
-**Provides:** `debian-package-conversion` `deb-to-arch-compat`
+**Provides:** `debian-package-conversion`, `deb-to-arch-compat`
 
 **Depends on:** `SigmaOS-dpkg`
 
