@@ -1,23 +1,44 @@
 # SigmaOS-deb-to-pkg
 
-SigmaOS .deb → Arch PKGBUILD converter — convert Debian binary packages for install on SigmaOS.
+> Converts `.deb` binary packages into Arch-compatible PKGBUILD + pacman packages
+
+Bridges Debian and Arch packaging: takes a `.deb`, extracts its payload and
+control metadata, and emits a `PKGBUILD` (+ built `.pkg.tar.zst`) that
+`makepkg`/`pacman` can install — enabling Debian applications to run on
+SigmaOS without a dpkg database.
+
+## Details
+
+- **Kind:** binary + library (`sigmaos_deb_to_pkg`)
+- **Language:** Rust
+- **Maturity:** Production — unit tests (AAA pattern); `tests/build-deb.sh`
+  PASS
+- **Depends on:** `SigmaOS-dpkg`
+- **License:** GPL-3.0-or-later
+
+## Build & Test
+
+```sh
+cargo build --release
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+tests/build-deb.sh
+```
 
 ## Usage
 
 ```sh
-cargo run -- sigmaos-deb-to-pkg --help
+sigmaos-deb-to-pkg <package.deb> [--output DIR]
+sigmaos-deb-to-pkg info <package.deb>    # inspect control metadata
 ```
 
-Part of the SigmaOS component fleet. See the repository wiki for documentation.
+## What's next
 
-## Packaging
-
-`scripts/build-deb.sh` builds the binary with cargo and packs it as
-`sigmaos-deb-to-pkg_<ver>_<arch>.deb` via `dpkg-deb` for the SigmaOS Debian overlay
-(`SigmaOS-pkgs-deb`, suite `trixie-sigmaos`). The binary
-installs as `/usr/bin/sigmaos-deb-to-pkg` — never the upstream archive name — so
-it cannot collide with the corresponding Debian package.
-`tests/build-deb.sh` verifies the package. Flags: `--debug`,
-`--output=DIR`, `--version=VER` (default `0.1.0-1` from `Cargo.toml`).
+ISO integration — shipping the converted-package workflow in the installer.
 
 ## See Also
+
+- [SigmaOS-dpkg](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg) —
+  dpkg database implementation this builds on
+- [SigmaOS-pkgs-arch](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-arch)
