@@ -4,6 +4,7 @@ tier = 2
 stability = "stable"
 language = "rust"
 description = "Converts .deb binary packages into Arch-compatible PKGBUILD + pacman packages, enabling Debian applications to run on SigmaOS."
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
