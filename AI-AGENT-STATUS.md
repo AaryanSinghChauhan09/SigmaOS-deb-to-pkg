@@ -9,9 +9,9 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Component:** SigmaOS-deb-to-pkg
 - **Description:** Converts .deb binary packages into Arch-compatible PKGBUILD + pacman packages, enabling Debian applications to run on SigmaOS.
 - **Implementation:** Rust — 3 source file(s), ~1113 LOC + 3 shell script(s), ~197 LOC
-- **Language:** rust · **Maturity:** Production
+- **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: fix See Also links to real fleet repositories (2026-12-23)
+- **Last commit:** chore(manifest): normalize maturity.status to canonical vocabulary (2026-12-23)
 - **Working tree:** clean
 
 ## Connection status
@@ -25,7 +25,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## What's next
 
-- **Declared maturity:** `Production`
+- **Declared maturity:** `Stable`
 - **Next milestone:** ISO integration
 - **Test evidence:** Unit tested (AAA pattern); tests/build-deb.sh PASS
 - Declared next milestone: ISO integration
