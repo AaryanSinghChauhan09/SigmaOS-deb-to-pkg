@@ -12,6 +12,6 @@ provides = ["debian-package-conversion", "deb-to-arch-compat"]
 depends_on = ["SigmaOS-dpkg"]
 
 [maturity]
-status = "Production"
+status = "Stable"
 test_evidence = "Unit tested (AAA pattern); tests/build-deb.sh PASS"
 next_milestone = "ISO integration"
