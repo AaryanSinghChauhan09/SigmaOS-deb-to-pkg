@@ -3,6 +3,7 @@ name = "sigmaos_deb_to_pkg"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-deb-to-pkg"
 description = "Converts .deb binary packages into Arch-compatible PKGBUILD + pacman packages, enabling Debian applications to run on SigmaOS."
 
 [lib]
