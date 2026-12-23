@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 3 source file(s), ~1113 LOC + 3 shell script(s), ~197 LOC
 - **Language:** rust · **Maturity:** Production
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: expand README with usage, maturity, and agent guidance (2026-12-22)
+- **Last commit:** docs: fix See Also links to real fleet repositories (2026-12-23)
 - **Working tree:** clean
 
 ## Connection status
