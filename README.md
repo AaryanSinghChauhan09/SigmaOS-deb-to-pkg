@@ -41,4 +41,4 @@ ISO integration — shipping the converted-package workflow in the installer.
 
 - [SigmaOS-dpkg](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg) —
   dpkg database implementation this builds on
-- [SigmaOS-pkgs-arch](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-arch)
+- [SigmaOS-pkgs](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs)
