@@ -1,10 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# build-deb.sh — build sigmaos-deb-to-pkg and pack a Debian binary .deb for the
-# SigmaOS Debian overlay.
-#
-# The binary installs as /usr/bin/sigmaos-deb-to-pkg — never the upstream archive
-# name — so it cannot collide with the corresponding Debian package.
+# build-deb.sh — build sigmaos-deb-to-pkg and pack a Debian binary .deb
+# for the SigmaOS Debian overlay.
 #
 # Usage: build-deb.sh [--debug] [--output=DIR] [--version=VER]
 set -euo pipefail
@@ -14,7 +11,7 @@ cd "$ROOT"
 
 PROFILE="release"
 OUT="${ROOT}/dist"
-DEB_VERSION="${SIGMAOS_DEB_TO_PKG_DEB_VERSION:-}"
+DEB_VERSION="${SIGMAOS_SIGMAOS_DEB_TO_PKG_DEB_VERSION:-}"
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --debug) PROFILE="debug" ;;
@@ -36,11 +33,26 @@ if [[ -z "$DEB_VERSION" ]]; then
     DEB_VERSION="${PKG_VERSION}-1"
 fi
 
-if command -v dpkg >/dev/null 2>&1; then
-    ARCH="$(dpkg --print-architecture)"
+if [[ -n "${SIGMAOS_DEB_ARCH:-}" ]]; then
+    ARCH="$SIGMAOS_DEB_ARCH"
 else
-    ARCH="$(uname -m)"
+    ARCH="$(dpkg --print-architecture 2>/dev/null || uname -m)"
 fi
+
+TARGET_SUBDIR=""
+STRIP="strip"
+case "${SIGMAOS_DEB_ARCH:-}" in
+    arm64)   export CARGO_BUILD_TARGET=aarch64-unknown-linux-gnu
+             export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER="${CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER:-aarch64-linux-gnu-gcc}"
+             STRIP="aarch64-linux-gnu-strip" ;;
+    armhf)   export CARGO_BUILD_TARGET=armv7-unknown-linux-gnueabihf
+             export CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER="${CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER:-arm-linux-gnueabihf-gcc}"
+             STRIP="arm-linux-gnueabihf-strip" ;;
+    riscv64) export CARGO_BUILD_TARGET=riscv64gc-unknown-linux-gnu
+             export CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_GNU_LINKER="${CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_GNU_LINKER:-riscv64-linux-gnu-gcc}"
+             STRIP="riscv64-linux-gnu-strip" ;;
+esac
+[[ -n "${CARGO_BUILD_TARGET:-}" ]] && TARGET_SUBDIR="${CARGO_BUILD_TARGET}/"
 
 cargo build --locked --profile "$PROFILE"
 
@@ -49,12 +61,11 @@ trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "${STAGE}/DEBIAN" \
          "${STAGE}/usr/bin" \
          "${STAGE}/usr/share/doc/sigmaos-deb-to-pkg"
-install -m 755 "target/${PROFILE}/sigmaos-deb-to-pkg" \
+install -m 755 "target/${TARGET_SUBDIR}${PROFILE}/sigmaos-deb-to-pkg" \
         "${STAGE}/usr/bin/sigmaos-deb-to-pkg"
 install -m 644 debian/copyright \
         "${STAGE}/usr/share/doc/sigmaos-deb-to-pkg/copyright"
 
-# changelog.Debian.gz — Debian policy changelog for the overlay package.
 {
     printf '%s (%s) trixie-sigmaos; urgency=medium\n\n' "sigmaos-deb-to-pkg" "$DEB_VERSION"
     printf '  * Initial SigmaOS overlay packaging.\n\n'
@@ -62,16 +73,14 @@ install -m 644 debian/copyright \
         "$(date -u '+%a, %d %b %Y %H:%M:%S %z')"
 } | gzip -9n > "${STAGE}/usr/share/doc/sigmaos-deb-to-pkg/changelog.Debian.gz"
 
-# Strip ELF payloads — Debian ships stripped binaries (lintian
-# unstripped-binary-or-object); shell-script payloads are skipped.
 for f in "${STAGE}"/usr/bin/* "${STAGE}"/usr/sbin/* "${STAGE}"/usr/lib/*; do
     [ -f "$f" ] || continue
     if [ "$(head -c 4 "$f" 2>/dev/null | od -An -tx1 | tr -d ' \n')" = "7f454c46" ]; then
-        strip --strip-unneeded "$f"
+        "${STRIP}" --strip-unneeded "$f"
     fi
 done
 
-cat > "${STAGE}/DEBIAN/control" <<EOF
+cat > "${STAGE}/DEBIAN/control" <<CTL
 Package: sigmaos-deb-to-pkg
 Version: ${DEB_VERSION}
 Architecture: ${ARCH}
@@ -79,12 +88,33 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Depends: libc6
-Description: SigmaOS deb-to-pkg-compatible deb-to-pkg converter
- sigmaos-deb-to-pkg provides the SigmaOS implementation of the
- corresponding Debian tool for the trixie-sigmaos overlay.
-EOF
+Description: Converts .deb binary packages into Arch-compatible PKGBUILD + pacman packages, enabling Debian applications to
+ Converts .deb binary packages into Arch-compatible PKGBUILD + pacman packages, enabling Debian applications to
+CTL
+
+PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
+for _bindir in usr/bin usr/local/bin usr/sbin usr/local/sbin; do
+    [ -d "${STAGE}/${_bindir}" ] || continue
+    case "$_bindir" in *sbin*) _mansec=8 ;; *) _mansec=1 ;; esac
+    mkdir -p "${STAGE}/usr/share/man/man${_mansec}"
+    for _bin in "${STAGE}/${_bindir}"/*; do
+        [ -f "$_bin" ] || continue
+        _bname="$(basename "$_bin")"
+        {
+            printf '.TH %s %s\n' "$(echo "$_bname" | tr 'a-z' 'A-Z')" "$_mansec"
+            printf '.SH NAME\n%s \\- %s\n' "$_bname" "$PKG_DESC"
+            printf '.SH SYNOPSIS\n.B %s\n.RI [ options ]\n' "$_bname"
+            printf '.SH DESCRIPTION\n%s\n' "$PKG_DESC"
+        } | gzip -9n > "${STAGE}/usr/share/man/man${_mansec}/${_bname}.${_mansec}.gz"
+    done
+done
 
 mkdir -p "$OUT"
 DEB="${OUT}/sigmaos-deb-to-pkg_${DEB_VERSION}_${ARCH}.deb"
+find "$STAGE" -type d -exec chmod 0755 {} +
+find "$STAGE" -type f -exec chmod 0644 {} +
+for _bindir in "$STAGE"/usr/bin "$STAGE"/usr/sbin "$STAGE"/usr/libexec "$STAGE"/usr/local/bin; do
+    [ -d "$_bindir" ] && find "$_bindir" -type f -exec chmod 0755 {} +
+done
 dpkg-deb --build -Zxz --root-owner-group "$STAGE" "$DEB" >/dev/null
 echo "$DEB"
