@@ -2,6 +2,7 @@
 
 - [Home](Home.md)
 - [deb-to-pkg_Wiki](deb-to-pkg_Wiki.md) — SigmaOS-deb-to-pkg Component Wiki
+- [Development-Plan](Development-Plan.md) — SigmaOS-deb-to-pkg — Development Plan
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-deb-to-pkg — Regression Matrix
 - [SIGMAOS-DEB-TO-PKG_Wiki](SIGMAOS-DEB-TO-PKG_Wiki.md) — SigmaOS-SigmaOS-deb-to-pkg Component Wiki
 
